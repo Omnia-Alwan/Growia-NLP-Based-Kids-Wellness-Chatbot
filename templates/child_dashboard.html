@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Growia — لوحتي 🌱</title>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;600;700;800&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root{
+      --g1:#22c55e;--g2:#4ade80;--b1:#3b82f6;--y1:#fbbf24;
+      --p1:#a855f7;--r1:#ef4444;--o1:#f97316;
+      --bg:#f0fdf4;--card:#fff;--text:#1a2e1a;--muted:#6b7280;
+      --radius:20px;
+      --font-t:'Baloo Bhaijaan 2',cursive;
+      --font-b:'Cairo',sans-serif;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    body{font-family:var(--font-b);background:var(--bg);color:var(--text);min-height:100vh;direction:rtl;}
+
+    /* BG */
+    .bg{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+    .bg span{position:absolute;border-radius:50%;opacity:.12;animation:rise linear infinite;}
+    .bg span:nth-child(1){width:300px;height:300px;background:var(--g1);bottom:-80px;left:5%;animation-duration:20s;}
+    .bg span:nth-child(2){width:200px;height:200px;background:var(--b1);bottom:-60px;right:10%;animation-duration:15s;animation-delay:-5s;}
+    .bg span:nth-child(3){width:150px;height:150px;background:var(--y1);bottom:-40px;left:45%;animation-duration:18s;animation-delay:-9s;}
+    @keyframes rise{to{transform:translateY(-110vh) rotate(360deg);}}
+
+    /* LAYOUT */
+    .shell{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:20px 16px 40px;}
+
+    /* HEADER */
+    .top-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;}
+    .top-nav a{display:inline-flex;align-items:center;gap:8px;background:var(--card);
+      border:2px solid #d1fae5;border-radius:12px;padding:8px 16px;
+      font-weight:700;color:var(--g1);text-decoration:none;font-size:.88rem;
+      transition:all .2s;}
+    .top-nav a:hover{background:var(--g1);color:#fff;border-color:var(--g1);}
+
+    .hero{
+      background:linear-gradient(135deg,#16a34a,#22c55e,#4ade80);
+      border-radius:28px;padding:28px 24px;margin-bottom:24px;
+      display:flex;align-items:center;gap:20px;
+      box-shadow:0 8px 32px rgba(34,197,94,.3);
+      position:relative;overflow:hidden;
+    }
+    .hero::before{
+      content:'';position:absolute;inset:0;
+      background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23fff' fill-opacity='0.07'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero-avatar{font-size:4rem;animation:bounce 2s ease-in-out infinite;}
+    @keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+    .hero-text h1{font-family:var(--font-t);font-size:1.6rem;font-weight:800;color:#fff;margin-bottom:4px;}
+    .hero-text p{color:rgba(255,255,255,.9);font-size:.9rem;}
+    .streak-badge{
+      margin-right:auto;background:rgba(255,255,255,.25);
+      border-radius:16px;padding:12px 18px;text-align:center;color:#fff;
+      backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.3);
+    }
+    .streak-badge .num{font-family:var(--font-t);font-size:2rem;font-weight:800;display:block;}
+    .streak-badge .lbl{font-size:.72rem;opacity:.9;}
+
+    /* STATS ROW */
+    .stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:24px;}
+    .stat-card{
+      background:var(--card);border-radius:var(--radius);padding:20px 16px;
+      text-align:center;border:2px solid transparent;
+      box-shadow:0 2px 12px rgba(0,0,0,.06);
+      transition:transform .2s,box-shadow .2s;
+    }
+    .stat-card:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(0,0,0,.1);}
+    .stat-card .ico{font-size:2.2rem;margin-bottom:8px;display:block;}
+    .stat-card .val{font-family:var(--font-t);font-size:1.8rem;font-weight:800;color:var(--text);line-height:1;}
+    .stat-card .lbl{font-size:.75rem;color:var(--muted);margin-top:4px;}
+
+    /* MOOD TODAY */
+    .section-title{
+      font-family:var(--font-t);font-size:1.15rem;font-weight:800;
+      color:var(--text);margin-bottom:14px;display:flex;align-items:center;gap:8px;
+    }
+    .section-title::after{content:'';flex:1;height:2px;background:linear-gradient(90deg,var(--g1),transparent);}
+
+    .mood-today-card{
+      background:var(--card);border-radius:var(--radius);padding:24px;
+      border:2px solid #d1fae5;box-shadow:0 2px 12px rgba(0,0,0,.06);
+      margin-bottom:24px;
+    }
+    .mood-big{text-align:center;padding:10px 0;}
+    .mood-emoji{font-size:3.5rem;display:block;margin-bottom:8px;animation:pulse 2s ease-in-out infinite;}
+    @keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.1);}}
+    .mood-state{font-family:var(--font-t);font-size:1.4rem;font-weight:800;color:var(--text);}
+    .mood-sub{color:var(--muted);font-size:.85rem;margin-top:4px;}
+
+    /* WEEKLY CHART */
+    .week-card{
+      background:var(--card);border-radius:var(--radius);padding:24px;
+      border:2px solid #dbeafe;box-shadow:0 2px 12px rgba(0,0,0,.06);
+      margin-bottom:24px;
+    }
+    .week-bars{display:flex;align-items:flex-end;gap:10px;height:120px;margin-top:16px;}
+    .day-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;}
+    .bar-wrap{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center;}
+    .bar{
+      width:70%;border-radius:8px 8px 0 0;
+      transition:height .6s cubic-bezier(.34,1.56,.64,1);
+      min-height:4px;
+    }
+    .day-lbl{font-size:.68rem;color:var(--muted);font-weight:600;}
+    .day-emoji{font-size:.9rem;}
+
+    /* ACHIEVEMENTS */
+    .achievements-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px;}
+    .ach-card{
+      background:var(--card);border-radius:16px;padding:16px 10px;text-align:center;
+      border:2px solid #e5e7eb;transition:all .25s;
+    }
+    .ach-card.earned{border-color:#fbbf24;background:linear-gradient(135deg,#fffbeb,#fef3c7);}
+    .ach-card .ach-ico{font-size:1.8rem;margin-bottom:6px;display:block;}
+    .ach-card .ach-name{font-size:.72rem;font-weight:700;color:var(--text);}
+    .ach-card:not(.earned){opacity:.45;filter:grayscale(1);}
+
+    /* NAV BUTTONS */
+    .nav-btns{display:flex;gap:12px;flex-wrap:wrap;}
+    .nav-btn{
+      flex:1;min-width:140px;padding:16px;border-radius:var(--radius);
+      border:none;cursor:pointer;font-family:var(--font-b);font-weight:700;
+      font-size:.95rem;display:flex;flex-direction:column;align-items:center;gap:8px;
+      text-decoration:none;transition:all .2s;
+    }
+    .nav-btn span{font-size:2rem;}
+    .nav-btn.green{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;box-shadow:0 4px 16px rgba(34,197,94,.35);}
+    .nav-btn.blue {background:linear-gradient(135deg,#3b82f6,#60a5fa);color:#fff;box-shadow:0 4px 16px rgba(59,130,246,.35);}
+    .nav-btn:hover{transform:translateY(-3px);filter:brightness(1.05);}
+
+    /* LOADER */
+    .loader{text-align:center;padding:40px;color:var(--muted);font-size:1.5rem;}
+
+    @media(max-width:600px){
+      .stats-row{grid-template-columns:repeat(2,1fr);}
+      .achievements-grid{grid-template-columns:repeat(3,1fr);}
+      .hero{flex-direction:column;text-align:center;}
+      .streak-badge{margin-right:0;}
+    }
+  </style>
+</head>
+<body>
+<div class="bg">
+  <span></span><span></span><span></span>
+</div>
+
+<div class="shell">
+
+  <!-- Nav -->
+  <nav class="top-nav">
+    <a href="/">← الدردشة</a>
+    <a href="/parent">لوحة الأهل 👨‍👩‍👧</a>
+  </nav>
+
+  <!-- Hero -->
+  <div class="hero" id="heroSection">
+    <div class="hero-avatar">🌱</div>
+    <div class="hero-text">
+      <h1 id="heroGreeting">أهلاً!</h1>
+      <p id="heroSub">جارٍ تحميل بياناتك...</p>
+    </div>
+    <div class="streak-badge">
+      <span class="num" id="streakNum">—</span>
+      <span class="lbl">أيام متتالية 🔥</span>
+    </div>
+  </div>
+
+  <!-- Stats Row -->
+  <div class="stats-row">
+    <div class="stat-card" style="border-color:#d1fae5;">
+      <span class="ico">💬</span>
+      <div class="val" id="totalChats">—</div>
+      <div class="lbl">إجمالي المحادثات</div>
+    </div>
+    <div class="stat-card" style="border-color:#dbeafe;">
+      <span class="ico" id="moodIco">😊</span>
+      <div class="val" id="moodState">—</div>
+      <div class="lbl">حالتك اليوم</div>
+    </div>
+    <div class="stat-card" style="border-color:#fef3c7;">
+      <span class="ico">⭐</span>
+      <div class="val" id="todayMsgs">—</div>
+      <div class="lbl">رسائل اليوم</div>
+    </div>
+  </div>
+
+  <!-- Mood Today -->
+  <div class="section-title">😊 مزاجك اليوم</div>
+  <div class="mood-today-card" id="moodTodayCard">
+    <div class="loader">⏳ جارٍ التحميل...</div>
+  </div>
+
+  <!-- Weekly Trend -->
+  <div class="section-title">📅 أسبوعك</div>
+  <div class="week-card">
+    <div class="week-bars" id="weekBars">
+      <div class="loader">⏳</div>
+    </div>
+  </div>
+
+  <!-- Achievements -->
+  <div class="section-title">🏆 إنجازاتي</div>
+  <div class="achievements-grid" id="achievements">
+    <div class="loader" style="grid-column:1/-1">⏳</div>
+  </div>
+
+  <!-- Nav Buttons -->
+  <div class="nav-btns">
+    <a href="/" class="nav-btn green"><span>💬</span>ابدأ محادثة</a>
+    <a href="/parent" class="nav-btn blue"><span>👨‍👩‍👧</span>لوحة الأهل</a>
+  </div>
+
+</div>
+
+<script>
+const DAYS_AR = ["الأحد","الإثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+
+function getValenceColor(v){
+  if(v === null) return "#e5e7eb";
+  if(v >= 1.5)  return "#22c55e";
+  if(v >= 0.5)  return "#86efac";
+  if(v >= -0.5) return "#fbbf24";
+  if(v >= -1.5) return "#f97316";
+  return "#ef4444";
+}
+function getValenceEmoji(v){
+  if(v === null) return "😐";
+  if(v >= 1.5)  return "😄";
+  if(v >= 0.5)  return "🙂";
+  if(v >= -0.5) return "😐";
+  if(v >= -1.5) return "😕";
+  return "😢";
+}
+
+async function loadDashboard(){
+  try{
+    const res  = await fetch("/api/dashboard/child");
+    const data = await res.json();
+
+    // Hero
+    document.getElementById("streakNum").textContent  = data.streak_days ?? 0;
+    document.getElementById("totalChats").textContent = data.total_chats  ?? 0;
+
+    // Today mood stat card
+    const mood = data.today_summary;
+    if(mood?.has_data){
+      document.getElementById("moodIco").textContent  = mood.dominant_emotion ? "😊" : "😐";
+      document.getElementById("moodState").textContent= mood.mood_state ?? "—";
+      document.getElementById("todayMsgs").textContent= mood.entries ?? 0;
+      document.getElementById("heroGreeting").textContent =
+        `مرحباً! اليوم ${mood.mood_state ?? ""}`;
+      document.getElementById("heroSub").textContent =
+        `تحدثت ${mood.entries} مرة · المزاج السائد: ${mood.dominant_emotion ?? ""}`;
+
+      document.getElementById("moodTodayCard").innerHTML = `
+        <div class="mood-big">
+          <span class="mood-emoji">${mood.mood_state?.split(" ")[0] ?? "😊"}</span>
+          <div class="mood-state">${mood.mood_state ?? ""}</div>
+          <div class="mood-sub">المشاعر السائدة: <strong>${mood.dominant_emotion ?? ""}</strong> · ${mood.entries} رسالة</div>
+        </div>`;
+    } else {
+      document.getElementById("moodTodayCard").innerHTML =
+        `<div style="text-align:center;padding:20px;color:#9ca3af;">لا توجد محادثات اليوم — ابدأ الحديث مع جرويا! 🌱</div>`;
+    }
+
+    // Weekly bars
+    renderWeekBars(data.weekly_trend ?? []);
+
+    // Achievements
+    renderAchievements(data);
+
+  }catch(e){
+    console.error(e);
+  }
+}
+
+function renderWeekBars(trend){
+  const max = Math.max(...trend.map(d => d.entries || 0), 1);
+  const html = trend.map(d=>{
+    const h   = Math.round((d.entries / max) * 100);
+    const col = getValenceColor(d.valence_avg);
+    const em  = getValenceEmoji(d.valence_avg);
+    const day = new Date(d.date + "T12:00:00");
+    return `<div class="day-col">
+      <div class="day-emoji">${em}</div>
+      <div class="bar-wrap">
+        <div class="bar" style="height:${h}%;background:${col};"></div>
+      </div>
+      <div class="day-lbl">${DAYS_AR[day.getDay()].slice(0,3)}</div>
+    </div>`;
+  }).join("");
+  document.getElementById("weekBars").innerHTML = html || "<p style='color:#9ca3af'>لا بيانات</p>";
+}
+
+function renderAchievements(data){
+  const total  = data.total_chats ?? 0;
+  const streak = data.streak_days ?? 0;
+  const achs = [
+    {ico:"🌱", name:"أول خطوة", earned: total >= 1},
+    {ico:"💬", name:"10 محادثات", earned: total >= 10},
+    {ico:"🔥", name:"3 أيام متتالية", earned: streak >= 3},
+    {ico:"⭐", name:"50 رسالة", earned: total >= 50},
+    {ico:"🏆", name:"أسبوع كامل", earned: streak >= 7},
+    {ico:"💙", name:"شارك مشاعرك", earned: total >= 5},
+    {ico:"📚", name:"طالب مجتهد", earned: false},
+    {ico:"🌟", name:"صديق جرويا", earned: total >= 30},
+  ];
+  document.getElementById("achievements").innerHTML = achs.map(a=>`
+    <div class="ach-card ${a.earned ? "earned" : ""}">
+      <span class="ach-ico">${a.ico}</span>
+      <div class="ach-name">${a.name}</div>
+    </div>`).join("");
+}
+
+loadDashboard();
+</script>
+</body>
+</html>

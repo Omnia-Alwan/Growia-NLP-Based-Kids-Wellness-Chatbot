@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Growia — لوحة الأهل 👨‍👩‍👧</title>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;600;700;800&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root{
+      --navy:#0f172a;--navy2:#1e293b;--slate:#334155;--border:#e2e8f0;
+      --g1:#22c55e;--b1:#3b82f6;--p1:#a855f7;--y1:#f59e0b;
+      --r1:#ef4444;--o1:#f97316;
+      --bg:#f8fafc;--card:#fff;--text:#1e293b;--muted:#64748b;
+      --radius:18px;
+      --font-t:'Baloo Bhaijaan 2',cursive;
+      --font-b:'Cairo',sans-serif;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    body{font-family:var(--font-b);background:var(--bg);color:var(--text);min-height:100vh;direction:rtl;}
+
+    /* LAYOUT */
+    .layout{display:grid;grid-template-columns:240px 1fr;min-height:100vh;}
+
+    /* SIDEBAR */
+    .sidebar{
+      background:linear-gradient(180deg,var(--navy) 0%,var(--navy2) 100%);
+      padding:24px 0;display:flex;flex-direction:column;
+      position:sticky;top:0;height:100vh;overflow-y:auto;
+    }
+    .sidebar-logo{
+      display:flex;align-items:center;gap:10px;padding:0 20px 24px;
+      border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:20px;
+    }
+    .sidebar-logo .ico{font-size:1.8rem;}
+    .sidebar-logo .txt h2{font-family:var(--font-t);font-size:1.1rem;font-weight:800;color:#fff;}
+    .sidebar-logo .txt p{font-size:.72rem;color:rgba(255,255,255,.5);margin-top:1px;}
+
+    .nav-item{
+      display:flex;align-items:center;gap:12px;padding:11px 20px;
+      color:rgba(255,255,255,.65);font-size:.88rem;font-weight:600;
+      cursor:pointer;border-radius:0;transition:all .2s;border-right:3px solid transparent;
+      background:none;border-top:none;border-bottom:none;border-left:none;
+      width:100%;text-align:right;font-family:var(--font-b);
+    }
+    .nav-item:hover{background:rgba(255,255,255,.07);color:#fff;}
+    .nav-item.active{background:rgba(34,197,94,.15);color:var(--g1);border-right-color:var(--g1);}
+    .nav-item .nav-ico{font-size:1.1rem;width:24px;text-align:center;}
+
+    .sidebar-footer{margin-top:auto;padding:16px 20px 0;border-top:1px solid rgba(255,255,255,.1);}
+    .sidebar-footer a{
+      display:flex;align-items:center;gap:8px;color:rgba(255,255,255,.5);
+      font-size:.82rem;text-decoration:none;padding:8px 0;
+      transition:color .2s;
+    }
+    .sidebar-footer a:hover{color:#fff;}
+
+    /* MAIN */
+    .main{padding:28px 28px 40px;overflow-y:auto;}
+
+    .page-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;}
+    .page-header h1{font-family:var(--font-t);font-size:1.5rem;font-weight:800;}
+    .page-header .date-badge{
+      background:var(--card);border:1.5px solid var(--border);border-radius:10px;
+      padding:6px 14px;font-size:.8rem;color:var(--muted);font-weight:600;
+    }
+
+    /* PANELS */
+    .panel{display:none;}
+    .panel.active{display:block;}
+
+    /* KPI CARDS */
+    .kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px;}
+    .kpi{
+      background:var(--card);border-radius:var(--radius);padding:20px 18px;
+      border:1.5px solid var(--border);box-shadow:0 1px 6px rgba(0,0,0,.05);
+    }
+    .kpi .kpi-ico{font-size:1.5rem;margin-bottom:10px;}
+    .kpi .kpi-val{font-family:var(--font-t);font-size:1.9rem;font-weight:800;line-height:1;margin-bottom:4px;}
+    .kpi .kpi-lbl{font-size:.75rem;color:var(--muted);}
+    .kpi .kpi-trend{font-size:.72rem;margin-top:6px;font-weight:600;}
+    .kpi .kpi-trend.up{color:var(--g1);}
+    .kpi .kpi-trend.down{color:var(--r1);}
+
+    /* CARDS */
+    .card{
+      background:var(--card);border-radius:var(--radius);padding:22px;
+      border:1.5px solid var(--border);box-shadow:0 1px 6px rgba(0,0,0,.05);
+      margin-bottom:20px;
+    }
+    .card-title{
+      font-family:var(--font-t);font-size:1rem;font-weight:800;margin-bottom:18px;
+      display:flex;align-items:center;gap:8px;
+    }
+
+    /* DONUT CHART */
+    .donut-wrap{display:grid;grid-template-columns:180px 1fr;gap:24px;align-items:center;}
+    .donut-svg{width:180px;height:180px;}
+    .legend-list{list-style:none;display:flex;flex-direction:column;gap:10px;}
+    .legend-item{display:flex;align-items:center;gap:10px;}
+    .legend-dot{width:12px;height:12px;border-radius:50%;flex-shrink:0;}
+    .legend-name{font-size:.85rem;font-weight:600;flex:1;}
+    .legend-pct{font-size:.85rem;color:var(--muted);}
+
+    /* BAR CHART */
+    .bar-chart{display:flex;align-items:flex-end;gap:12px;height:140px;padding:10px 0;}
+    .bc-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;}
+    .bc-bar-wrap{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center;}
+    .bc-bar{width:65%;border-radius:6px 6px 0 0;transition:height .7s cubic-bezier(.34,1.56,.64,1);min-height:3px;}
+    .bc-lbl{font-size:.66rem;color:var(--muted);font-weight:600;}
+
+    /* RECOMMENDATIONS */
+    .recs-list{list-style:none;display:flex;flex-direction:column;gap:10px;}
+    .rec-item{
+      display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border-radius:12px;
+    }
+    .rec-item.high  {background:#fef2f2;border:1.5px solid #fecaca;}
+    .rec-item.medium{background:#fffbeb;border:1.5px solid #fde68a;}
+    .rec-item.low   {background:#f0fdf4;border:1.5px solid #bbf7d0;}
+    .rec-ico{font-size:1.3rem;}
+    .rec-text{font-size:.85rem;font-weight:600;color:var(--text);}
+
+    /* HISTORY TABLE */
+    .hist-table{width:100%;border-collapse:collapse;font-size:.83rem;}
+    .hist-table th{
+      padding:10px 12px;background:#f8fafc;color:var(--muted);
+      font-weight:700;font-size:.75rem;text-align:right;
+      border-bottom:2px solid var(--border);
+    }
+    .hist-table td{padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top;}
+    .hist-table tr:hover td{background:#f8fafc;}
+    .hist-table .user-msg{color:var(--text);font-weight:500;max-width:220px;
+      white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+    .hist-table .bot-msg{color:var(--muted);max-width:220px;
+      white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+    .emotion-chip{
+      display:inline-flex;align-items:center;gap:4px;
+      padding:3px 8px;border-radius:20px;font-size:.72rem;font-weight:700;
+    }
+
+    /* REPORT */
+    .report-filters{display:flex;gap:12px;margin-bottom:20px;flex-wrap:wrap;}
+    .report-filters select,.report-filters button{
+      padding:8px 16px;border-radius:10px;border:1.5px solid var(--border);
+      font-family:var(--font-b);font-size:.85rem;background:var(--card);cursor:pointer;
+      color:var(--text);
+    }
+    .report-filters button{
+      background:linear-gradient(135deg,var(--b1),#60a5fa);color:#fff;border:none;
+      font-weight:700;
+    }
+    .metrics-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px;}
+    .metric{background:var(--card);border:1.5px solid var(--border);border-radius:14px;
+      padding:16px;text-align:center;}
+    .metric .m-val{font-family:var(--font-t);font-size:1.6rem;font-weight:800;}
+    .metric .m-lbl{font-size:.72rem;color:var(--muted);margin-top:3px;}
+
+    /* LOADER */
+    .loader{text-align:center;padding:30px;color:var(--muted);font-size:.9rem;}
+
+    /* TABS inside panel */
+    .mini-tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap;}
+    .mini-tab{
+      padding:6px 16px;border-radius:8px;border:1.5px solid var(--border);
+      background:var(--card);font-size:.82rem;font-weight:700;cursor:pointer;
+      transition:all .2s;color:var(--muted);font-family:var(--font-b);
+    }
+    .mini-tab.active{background:var(--b1);color:#fff;border-color:var(--b1);}
+
+    @media(max-width:768px){
+      .layout{grid-template-columns:1fr;}
+      .sidebar{display:none;}
+      .kpi-grid{grid-template-columns:repeat(2,1fr);}
+      .donut-wrap{grid-template-columns:1fr;}
+      .donut-svg{margin:0 auto;}
+    }
+  </style>
+</head>
+<body>
+<div class="layout">
+
+  <!-- ══ SIDEBAR ══ -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="ico">🌱</div>
+      <div class="txt">
+        <h2>Growia AI</h2>
+        <p>لوحة الأهل</p>
+      </div>
+    </div>
+
+    <button class="nav-item active" onclick="showPanel('overview')">
+      <span class="nav-ico">📊</span> نظرة عامة
+    </button>
+    <button class="nav-item" onclick="showPanel('emotions')">
+      <span class="nav-ico">💙</span> المشاعر
+    </button>
+    <button class="nav-item" onclick="showPanel('history')">
+      <span class="nav-ico">💬</span> سجل المحادثات
+    </button>
+    <button class="nav-item" onclick="showPanel('reports')">
+      <span class="nav-ico">📋</span> التقارير اليومية
+    </button>
+
+    <div class="sidebar-footer">
+      <a href="/">← الدردشة</a>
+      <a href="/child">لوحة الطفل 🌱</a>
+    </div>
+  </aside>
+
+  <!-- ══ MAIN ══ -->
+  <main class="main">
+
+    <div class="page-header">
+      <h1 id="panelTitle">نظرة عامة 📊</h1>
+      <div class="date-badge" id="todayDate"></div>
+    </div>
+
+    <!-- ── Overview Panel ── -->
+    <div class="panel active" id="panel-overview">
+
+      <div class="kpi-grid">
+        <div class="kpi"><div class="kpi-ico">💬</div>
+          <div class="kpi-val" id="kpiTotal">—</div>
+          <div class="kpi-lbl">إجمالي الرسائل (30 يوم)</div></div>
+        <div class="kpi"><div class="kpi-ico">😊</div>
+          <div class="kpi-val" id="kpiPos">—</div>
+          <div class="kpi-lbl">% مشاعر إيجابية</div></div>
+        <div class="kpi"><div class="kpi-ico">🔥</div>
+          <div class="kpi-val" id="kpiStreak">—</div>
+          <div class="kpi-lbl">أيام استخدام متتالية</div></div>
+        <div class="kpi"><div class="kpi-ico">📅</div>
+          <div class="kpi-val" id="kpiAvg">—</div>
+          <div class="kpi-lbl">متوسط رسائل/يوم</div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">🌡️ اتجاه المزاج - آخر 7 أيام</div>
+        <div class="bar-chart" id="overviewBars">
+          <div class="loader">⏳ جارٍ التحميل...</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">🚨 توصيات اليوم</div>
+        <ul class="recs-list" id="overviewRecs">
+          <div class="loader">⏳</div>
+        </ul>
+      </div>
+
+    </div><!-- /overview -->
+
+    <!-- ── Emotions Panel ── -->
+    <div class="panel" id="panel-emotions">
+
+      <div class="mini-tabs">
+        <button class="mini-tab active" onclick="loadStats(7,this)">7 أيام</button>
+        <button class="mini-tab" onclick="loadStats(14,this)">14 يوم</button>
+        <button class="mini-tab" onclick="loadStats(30,this)">30 يوم</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">📊 توزيع المشاعر</div>
+        <div class="donut-wrap" id="donutWrap">
+          <div class="loader">⏳</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">📅 اتجاه أسبوعي</div>
+        <div class="bar-chart" id="emotionBars">
+          <div class="loader">⏳</div>
+        </div>
+      </div>
+
+    </div><!-- /emotions -->
+
+    <!-- ── History Panel ── -->
+    <div class="panel" id="panel-history">
+      <div class="card" style="overflow-x:auto;">
+        <div class="card-title">💬 سجل المحادثات</div>
+        <table class="hist-table">
+          <thead>
+            <tr>
+              <th>#</th><th>التاريخ</th><th>رسالة الطفل</th>
+              <th>رد جرويا</th><th>المشاعر</th><th>الوضع</th>
+            </tr>
+          </thead>
+          <tbody id="historyBody">
+            <tr><td colspan="6" class="loader">⏳ جارٍ التحميل...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div><!-- /history -->
+
+    <!-- ── Reports Panel ── -->
+    <div class="panel" id="panel-reports">
+      <div class="report-filters">
+        <select id="reportDateSel"><option value="">اليوم</option></select>
+        <button onclick="loadReport()">📋 تحميل التقرير</button>
+      </div>
+      <div id="reportContent">
+        <div class="loader">اختر التاريخ ثم اضغط تحميل</div>
+      </div>
+    </div><!-- /reports -->
+
+  </main>
+</div>
+
+<script>
+// ── State ──────────────────────────────────────────────────────
+let dashData = null;
+
+// ── Init ───────────────────────────────────────────────────────
+document.getElementById("todayDate").textContent =
+  new Date().toLocaleDateString("ar-EG",{weekday:"long",year:"numeric",month:"long",day:"numeric"});
+
+async function initDashboard(){
+  const res  = await fetch("/api/dashboard/parent");
+  dashData   = await res.json();
+
+  fillKPIs(dashData);
+  renderOverviewBars(dashData.weekly_trend ?? []);
+  renderRecommendations(dashData.today_report?.recommendations ?? []);
+  loadStats(7);
+  loadHistory();
+  loadReportDates();
+}
+
+// ── KPIs ───────────────────────────────────────────────────────
+function fillKPIs(d){
+  const s = d.statistics ?? {};
+  document.getElementById("kpiTotal").textContent  = s.total  ?? "—";
+  document.getElementById("kpiPos").textContent    = s.has_data ? s.positive_pct + "%" : "—";
+  document.getElementById("kpiAvg").textContent    = s.avg_per_day ?? "—";
+  // streak from child data (not directly here, use today_report total_messages)
+  const streak = d.today_report?.total_messages ?? "—";
+  document.getElementById("kpiStreak").textContent = streak;
+}
+
+// ── Overview bars ──────────────────────────────────────────────
+function getValenceColor(v){
+  if(v===null||v===undefined) return "#e5e7eb";
+  if(v>=1.5) return "#22c55e";
+  if(v>=0.5) return "#86efac";
+  if(v>=-0.5)return "#fbbf24";
+  if(v>=-1.5)return "#f97316";
+  return "#ef4444";
+}
+const DAYS_AR=["الأحد","الإثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+
+function renderOverviewBars(trend){
+  const max = Math.max(...trend.map(d=>d.entries||0),1);
+  document.getElementById("overviewBars").innerHTML = trend.map(d=>{
+    const h   = Math.round((d.entries/max)*100);
+    const col = getValenceColor(d.valence_avg);
+    const day = new Date(d.date+"T12:00:00");
+    return`<div class="bc-col">
+      <div class="bc-bar-wrap">
+        <div class="bc-bar" style="height:${h}%;background:${col};"></div>
+      </div>
+      <div class="bc-lbl">${DAYS_AR[day.getDay()].slice(0,3)}</div>
+    </div>`;
+  }).join("") || "<p style='color:#9ca3af;padding:10px'>لا بيانات</p>";
+}
+
+// ── Recommendations ────────────────────────────────────────────
+function renderRecommendations(recs){
+  document.getElementById("overviewRecs").innerHTML = recs.map(r=>`
+    <li class="rec-item ${r.priority}">
+      <span class="rec-ico">${r.icon}</span>
+      <span class="rec-text">${r.text}</span>
+    </li>`).join("") || "<li class='loader'>لا توصيات</li>";
+}
+
+// ── Emotion Stats + Donut ──────────────────────────────────────
+async function loadStats(days, btn){
+  if(btn){
+    document.querySelectorAll(".mini-tab").forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+  }
+  const res  = await fetch(`/api/stats?days=${days}`);
+  const s    = await res.json();
+
+  if(!s.has_data){
+    document.getElementById("donutWrap").innerHTML="<p style='color:#9ca3af'>لا بيانات</p>";
+    return;
+  }
+
+  renderDonut(s.emotion_dist ?? []);
+
+  const trend = dashData?.weekly_trend ?? [];
+  const max   = Math.max(...trend.map(d=>d.entries||0),1);
+  document.getElementById("emotionBars").innerHTML = trend.map(d=>{
+    const h   = Math.round((d.entries/max)*100);
+    const col = getValenceColor(d.valence_avg);
+    const day = new Date(d.date+"T12:00:00");
+    return`<div class="bc-col">
+      <div class="bc-bar-wrap">
+        <div class="bc-bar" style="height:${h}%;background:${col};"></div>
+      </div>
+      <div class="bc-lbl">${DAYS_AR[day.getDay()].slice(0,3)}</div>
+    </div>`;
+  }).join("");
+}
+
+function renderDonut(dist){
+  const top5   = dist.slice(0,5);
+  const total  = top5.reduce((a,b)=>a+b.count,0) || 1;
+  let offset   = 0;
+  const R=70, C=2*Math.PI*R;
+
+  const segments = top5.map(d=>{
+    const dash = (d.count/total)*C;
+    const seg  = `<circle cx="90" cy="90" r="${R}" fill="none"
+      stroke="${d.color}" stroke-width="20"
+      stroke-dasharray="${dash} ${C}"
+      stroke-dashoffset="${-offset}"
+      transform="rotate(-90 90 90)"/>`;
+    offset += dash;
+    return seg;
+  }).join("");
+
+  document.getElementById("donutWrap").innerHTML = `
+    <svg class="donut-svg" viewBox="0 0 180 180">
+      <circle cx="90" cy="90" r="70" fill="none" stroke="#f1f5f9" stroke-width="20"/>
+      ${segments}
+      <text x="90" y="86" text-anchor="middle" font-size="22" font-weight="bold" fill="#1e293b">${total}</text>
+      <text x="90" y="104" text-anchor="middle" font-size="10" fill="#64748b">رسالة</text>
+    </svg>
+    <ul class="legend-list">
+      ${top5.map(d=>`
+        <li class="legend-item">
+          <span class="legend-dot" style="background:${d.color}"></span>
+          <span class="legend-name">${d.emoji} ${d.emotion}</span>
+          <span class="legend-pct">${d.percent}%</span>
+        </li>`).join("")}
+    </ul>`;
+}
+
+// ── History ────────────────────────────────────────────────────
+async function loadHistory(){
+  const res = await fetch("/api/history?limit=50");
+  const arr = await res.json();
+
+  if(!arr.length){
+    document.getElementById("historyBody").innerHTML=
+      `<tr><td colspan="6" style="text-align:center;color:#9ca3af;padding:20px">لا توجد محادثات بعد</td></tr>`;
+    return;
+  }
+
+  document.getElementById("historyBody").innerHTML = [...arr].reverse().map((r,i)=>{
+    const dt = new Date(r.timestamp).toLocaleString("ar-EG",{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"});
+    return`<tr>
+      <td style="color:#9ca3af;font-size:.78rem">${arr.length-i}</td>
+      <td style="font-size:.78rem;color:#9ca3af;white-space:nowrap">${dt}</td>
+      <td class="user-msg" title="${r.user_text}">${r.user_text}</td>
+      <td class="bot-msg"  title="${r.bot_reply}">${r.bot_reply}</td>
+      <td><span class="emotion-chip" style="background:${getChipBg(r.valence)};color:${getChipText(r.valence)}">
+        ${r.emoji??""} ${r.emotion??""}
+      </span></td>
+      <td style="font-size:.78rem">${r.mode==="voice"?"🎙️":"💬"}</td>
+    </tr>`;
+  }).join("");
+}
+
+function getChipBg(v){
+  if(v>0)  return "#f0fdf4";
+  if(v<0)  return "#fef2f2";
+  return "#f8fafc";
+}
+function getChipText(v){
+  if(v>0)  return "#16a34a";
+  if(v<0)  return "#dc2626";
+  return "#64748b";
+}
+
+// ── Reports ────────────────────────────────────────────────────
+async function loadReportDates(){
+  const res  = await fetch("/api/report/dates");
+  const dates= await res.json();
+  const sel  = document.getElementById("reportDateSel");
+  dates.forEach(d=>{
+    const opt=document.createElement("option");
+    opt.value=d; opt.textContent=d; sel.appendChild(opt);
+  });
+}
+
+async function loadReport(){
+  const date = document.getElementById("reportDateSel").value;
+  document.getElementById("reportContent").innerHTML="<div class='loader'>⏳ جارٍ التحميل...</div>";
+
+  const url  = date ? `/api/report?date=${date}` : "/api/report";
+  const res  = await fetch(url);
+  const r    = await res.json();
+
+  if(!r.has_data){
+    document.getElementById("reportContent").innerHTML=
+      `<div class='loader'>${r.message}</div>`;
+    return;
+  }
+
+  document.getElementById("reportContent").innerHTML = `
+    <div class="metrics-row">
+      <div class="metric">
+        <div class="m-val">${r.total_messages}</div>
+        <div class="m-lbl">إجمالي الرسائل</div>
+      </div>
+      <div class="metric">
+        <div class="m-val" style="color:#22c55e">${r.positive_msgs}</div>
+        <div class="m-lbl">رسائل إيجابية</div>
+      </div>
+      <div class="metric">
+        <div class="m-val" style="color:#ef4444">${r.negative_msgs}</div>
+        <div class="m-lbl">رسائل سلبية</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📊 تفصيل المشاعر</div>
+      ${Object.entries(r.emotion_breakdown||{}).map(([e,c])=>`
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+          <span style="min-width:90px;font-weight:600;font-size:.85rem">${e}</span>
+          <div style="flex:1;background:#f1f5f9;border-radius:20px;height:10px;overflow:hidden;">
+            <div style="width:${Math.round(c/r.total_messages*100)}%;height:100%;background:var(--b1);border-radius:20px;transition:width .6s"></div>
+          </div>
+          <span style="font-size:.8rem;color:#64748b;min-width:30px">${c}</span>
+        </div>`).join("")}
+    </div>
+
+    <div class="card">
+      <div class="card-title">🚨 التوصيات</div>
+      <ul class="recs-list">
+        ${(r.recommendations||[]).map(rc=>`
+          <li class="rec-item ${rc.priority}">
+            <span class="rec-ico">${rc.icon}</span>
+            <span class="rec-text">${rc.text}</span>
+          </li>`).join("")}
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">ℹ️ تفاصيل</div>
+      <p style="font-size:.85rem;color:#64748b;line-height:1.8">
+        📅 التاريخ: <strong>${r.date}</strong><br>
+        ⏰ ساعة الذروة: <strong>${r.peak_hour}:00</strong><br>
+        💬 نص: <strong>${r.text_sessions}</strong> · 🎙️ صوت: <strong>${r.voice_sessions}</strong><br>
+        😊 المشاعر السائدة: <strong>${r.dominant_emotion}</strong>
+      </p>
+    </div>`;
+}
+
+// ── Panel switching ────────────────────────────────────────────
+const TITLES = {
+  overview:"نظرة عامة 📊",emotions:"المشاعر 💙",
+  history:"سجل المحادثات 💬",reports:"التقارير اليومية 📋"
+};
+
+function showPanel(id){
+  document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
+  document.getElementById("panel-"+id).classList.add("active");
+  document.querySelectorAll(".nav-item").forEach(n=>n.classList.remove("active"));
+  event.currentTarget.classList.add("active");
+  document.getElementById("panelTitle").textContent = TITLES[id];
+}
+
+initDashboard();
+</script>
+</body>
+</html>

@@ -1,0 +1,638 @@
+{
+  "intents": [
+    {
+      "tag": "greeting_en",
+      "patterns": [
+        "Hi", "Hello", "Hey", "Good morning", "Good afternoon", "Good evening",
+        "Howdy", "What's up", "Sup", "Yo", "Greetings", "Hey there",
+        "Hi there", "Hello there", "Hey bot", "Hi bot", "Hello bot",
+        "Good day", "How are you", "How are you doing", "How do you do",
+        "Nice to meet you", "Pleased to meet you", "What's going on",
+        "How's it going", "How's everything", "Is anyone there",
+        "Anyone home", "Hello Growia", "Hi Growia", "Hey Growia",
+        "Start", "Begin", "Let's talk", "I want to chat"
+      ],
+      "responses": [
+        "Hello! Welcome to Growia AI! I'm here to listen and help. How are you feeling today?",
+        "Hi there! So glad you're here. What's on your mind?",
+        "Hey! Welcome! I'm Growia, your friendly AI companion. How can I support you today?",
+        "Hello! It's wonderful to have you here. Tell me, how are you doing?",
+        "Hi! I'm here for you. Whether you're happy, sad, or just want to chat — I'm all ears!",
+        "Hey there! Great to see you. What would you like to talk about today?",
+        "Hello and welcome! I'm Growia AI — your safe space to share anything. How's your day going?"
+      ]
+    },
+    {
+      "tag": "greeting_ar",
+      "patterns": [
+        "مرحبا", "أهلاً", "أهلاً وسهلاً", "السلام عليكم", "صباح الخير",
+        "مساء الخير", "هاي", "هلو", "كيف حالك", "عامل إيه",
+        "ازيك", "إزيك", "أزيك", "هاي جرويا", "أهلاً جرويا"
+      ],
+      "responses": [
+        "أهلاً وسهلاً! أنا جرويا، مساعدك الذكي. كيف يمكنني مساعدتك اليوم؟",
+        "مرحباً! سعيد بتواجدك هنا. كيف حالك؟",
+        "أهلاً! أنا هنا للاستماع إليك ومساعدتك. ما الذي يدور في ذهنك؟"
+      ]
+    },
+    {
+      "tag": "goodbye_en",
+      "patterns": [
+        "Bye", "Goodbye", "See you", "See you later", "Take care",
+        "Farewell", "Later", "Gotta go", "I have to go", "I'm leaving",
+        "Talk to you later", "Until next time", "Catch you later",
+        "I'm done", "That's all", "Thanks bye", "Bye bye",
+        "Good night", "Goodnight", "Have a good day", "Have a nice day",
+        "I'll talk to you later", "Talk soon", "Until then"
+      ],
+      "responses": [
+        "Goodbye! Take care of yourself. Remember, I'm always here when you need me!",
+        "See you later! It was great talking with you. Stay safe and happy!",
+        "Bye! Don't forget — you're awesome and you've got this! Come back anytime.",
+        "Take care! Remember to be kind to yourself today. See you next time!",
+        "Goodbye! I really enjoyed our chat. You're always welcome here!",
+        "See you soon! Remember that tough times don't last, but strong people do!",
+        "Bye for now! Stay positive and take good care of yourself."
+      ]
+    },
+    {
+      "tag": "goodbye_ar",
+      "patterns": [
+        "وداعاً", "مع السلامة", "باي", "إلى اللقاء", "أراك لاحقاً",
+        "خليني أروح", "هروح دلوقتي", "شكراً وداعاً", "تصبح على خير",
+        "مع السلامة يا جرويا", "باي باي"
+      ],
+      "responses": [
+        "مع السلامة! اعتنِ بنفسك. أنا هنا دائماً متى احتجتني!",
+        "وداعاً! كان من الرائع التحدث معك. ابقَ بأمان وسعيد!",
+        "باي! لا تنسَ — أنت رائع وستتخطى كل شيء!"
+      ]
+    },
+    {
+      "tag": "sadness_en",
+      "patterns": [
+        "I'm sad", "I feel sad", "I am sad", "I'm feeling sad",
+        "I feel down", "I feel low", "I'm feeling down", "I'm down",
+        "I'm unhappy", "I feel unhappy", "I'm depressed", "I feel depressed",
+        "I'm crying", "I want to cry", "I cried today", "I've been crying",
+        "I feel empty", "I feel hollow", "I feel numb", "Nothing feels good",
+        "Everything feels wrong", "I feel terrible", "I feel awful",
+        "I'm heartbroken", "My heart hurts", "I'm hurting",
+        "I don't feel like doing anything", "I have no energy",
+        "I feel hopeless", "I feel worthless", "Nobody cares about me",
+        "I feel alone", "I feel lonely", "No one understands me",
+        "I miss someone", "I lost someone", "Something bad happened",
+        "My day was terrible", "Today was a bad day", "The worst day ever",
+        "I'm not okay", "I'm not fine", "Things are not okay"
+      ],
+      "responses": [
+        "I'm really sorry you're feeling this way. It's okay to feel sad sometimes — your feelings are completely valid. I'm here with you right now.",
+        "It sounds like you're going through a really tough time. You don't have to face this alone. Do you want to tell me what happened?",
+        "I hear you, and I'm so glad you reached out. Sadness can feel so heavy. Take a deep breath — you're not alone in this.",
+        "Thank you for trusting me with how you feel. Sometimes just saying it out loud helps. I'm here to listen to every word.",
+        "It's okay not to be okay. Feelings like these come and go, but you are stronger than you think. What's weighing on your heart today?",
+        "I'm so sorry you're hurting right now. Your feelings matter deeply. Can you tell me more about what's going on?",
+        "Big hugs to you. Sadness is a real emotion and it's brave to acknowledge it. Let it out — I'm listening."
+      ]
+    },
+    {
+      "tag": "sadness_ar",
+      "patterns": [
+        "أنا حزين", "أنا زعلان", "أنا تعبان", "حاسس بحزن",
+        "حاسس إني مش كويس", "مش بخير", "يوم سيء جداً",
+        "حاسس بفراغ", "محدش بيفهمني", "وحيد", "حاسس بالوحدة",
+        "قلبي بيوجعني", "كنت بعيط", "نفسي أعيط", "تعبت",
+        "مش قادر أكمل", "حاسس بيأس", "إحساس مش حلو خالص"
+      ],
+      "responses": [
+        "أنا آسف جداً لأنك تشعر هكذا. من الطبيعي أن تحزن أحياناً — مشاعرك صحيحة تماماً. أنا هنا معك الآن.",
+        "يبدو أنك تمر بوقت صعب. لست مضطراً لمواجهة هذا وحدك. هل تريد أن تخبرني ما الذي حدث؟",
+        "أسمعك، وأنا سعيد جداً أنك تواصلت معي. الحزن يمكن أن يكون ثقيلاً جداً. خذ نفساً عميقاً — أنت لست وحدك في هذا."
+      ]
+    },
+    {
+      "tag": "happiness_en",
+      "patterns": [
+        "I'm happy", "I feel happy", "I'm so happy", "I'm excited",
+        "I feel great", "I'm feeling amazing", "I'm wonderful",
+        "I'm on top of the world", "Best day ever", "Amazing day",
+        "I feel good", "I'm in a great mood", "Everything is awesome",
+        "I got good news", "Something great happened", "I'm so excited",
+        "I'm thrilled", "I'm ecstatic", "I'm overjoyed", "I'm delighted",
+        "I'm cheerful", "I feel fantastic", "Life is good",
+        "I passed my exam", "I won something", "I achieved something",
+        "Good things are happening", "I'm so proud of myself",
+        "I made a new friend", "Something nice happened today",
+        "I can't stop smiling", "I'm so glad"
+      ],
+      "responses": [
+        "That's absolutely wonderful! I'm so happy to hear you're feeling great! What happened? Tell me everything!",
+        "Yay! Your happiness is contagious! What amazing thing happened today? I want to celebrate with you!",
+        "That's so great to hear! You deserve all the happiness in the world! What's making you smile today?",
+        "Wonderful! It's so beautiful to see you happy. Soak in every moment of this good feeling!",
+        "I'm SO happy you're feeling this way! Happy people make the world a better place. What's your good news?",
+        "That's awesome! You radiate such positive energy right now. Tell me all about it!",
+        "Love to hear it! Moments of joy are so precious. What's brought this happiness your way?"
+      ]
+    },
+    {
+      "tag": "happiness_ar",
+      "patterns": [
+        "أنا سعيد", "أنا فرحان", "أنا متحمس", "يوم رائع",
+        "حاسس بسعادة كبيرة", "في حاجة حلوة حصلت",
+        "نجحت في الامتحان", "عملت حاجة كويسة",
+        "أحسن يوم في حياتي", "مبسوط جداً", "فرحان أوي",
+        "حاسس بالفخر", "متحمس جداً", "الحياة حلوة"
+      ],
+      "responses": [
+        "رائع! أنا سعيد جداً لسماع أنك بخير! ما الذي حدث؟ أخبرني بكل شيء!",
+        "يا هلا! سعادتك معدية! ما الشيء المذهل الذي حدث اليوم؟ أريد أن أحتفل معك!",
+        "هذا رائع جداً! تستحق كل السعادة في العالم! ما الذي يجعلك تبتسم اليوم؟"
+      ]
+    },
+    {
+      "tag": "stress_en",
+      "patterns": [
+        "I'm stressed", "I feel stressed", "I'm so stressed out",
+        "I'm overwhelmed", "Too much going on", "I can't handle this",
+        "Everything is piling up", "I'm under pressure", "Too much pressure",
+        "I have too much to do", "I'm exhausted", "I'm burnt out",
+        "I can't cope", "It's too much for me", "I'm losing my mind",
+        "My head is spinning", "I feel like I'm going to explode",
+        "I have so many deadlines", "I'm running out of time",
+        "Too many responsibilities", "I'm barely surviving",
+        "Everything is too much", "I just want a break",
+        "I need a rest", "I'm so tired of everything",
+        "School is stressing me out", "Work is killing me",
+        "I can't keep up", "I feel like I'm drowning"
+      ],
+      "responses": [
+        "I can hear how overwhelmed you are right now. Let's slow down together. Take one deep breath with me — in through your nose, out through your mouth. Better?",
+        "Stress is real and it's exhausting. You're not weak for feeling this way — you're human. What's the biggest thing weighing on you right now?",
+        "It sounds like you have so much on your plate. Remember: you don't have to do everything at once. Let's break it down — what's most urgent?",
+        "When everything piles up, it can feel impossible. But you've handled tough times before. What's one small thing you can tackle right now?",
+        "Take a moment for yourself. Breathe. You are doing the best you can, and that is truly enough. Tell me what's stressing you most.",
+        "Stress can make even small things feel huge. Let's talk through it. Sometimes just saying it out loud helps lighten the load.",
+        "I'm here to help you through this. You don't have to face everything alone. What feels most overwhelming right now?"
+      ]
+    },
+    {
+      "tag": "stress_ar",
+      "patterns": [
+        "أنا متوتر", "مضغوط جداً", "مش قادر أكمل",
+        "في ضغط كبير", "كل حاجة على بعض", "مش قادر أتحمل",
+        "تعبت من كل حاجة", "الدراسة بتضغط عليا",
+        "حاسس إني هتخنق", "في حاجات كتير أوي",
+        "مش لاقي وقت لأي حاجة", "محتاج استراحة",
+        "إحساس إني بغرق", "الضغط كتير أوي"
+      ],
+      "responses": [
+        "أسمع كم أنت مرهق الآن. دعنا نتباطأ معاً. خذ نفساً عميقاً واحداً معي — من خلال أنفك، وخارجاً من فمك. أفضل؟",
+        "التوتر حقيقي ومرهق. لست ضعيفاً لشعورك بهذه الطريقة — أنت إنسان. ما أكبر شيء يثقل كاهلك الآن؟",
+        "يبدو أن لديك الكثير على طبقك. تذكر: لا يجب أن تفعل كل شيء دفعة واحدة. ما هو الأكثر إلحاحاً؟"
+      ]
+    },
+    {
+      "tag": "study_en",
+      "patterns": [
+        "I hate studying", "I can't study", "I don't want to study",
+        "Studying is hard", "I can't focus", "I can't concentrate",
+        "I have an exam", "I failed my exam", "I did badly on my test",
+        "I'm bad at school", "School is hard", "I don't understand",
+        "Math is hard", "Science is confusing", "I hate homework",
+        "I have too much homework", "I forgot to study", "Help me study",
+        "How do I study better", "Tips for studying", "Study tips",
+        "I'm struggling in school", "I'm falling behind",
+        "I can't remember what I study", "My grades are bad",
+        "I'm worried about my grades", "I need to pass",
+        "How can I improve my grades", "I need study help",
+        "Finals are coming up", "Exams are stressful"
+      ],
+      "responses": [
+        "Studying can feel really overwhelming sometimes. But here's a secret: short study sessions work better than long ones! Try 25 minutes of focus, then a 5-minute break — it's called the Pomodoro Technique!",
+        "You're not alone in finding school tough. The fact that you're trying already makes you amazing! What subject is giving you trouble?",
+        "I believe in you! Even if the grades aren't great right now, every study session makes your brain stronger. What can I help you understand?",
+        "Here's a tip: instead of re-reading, try to explain what you learned out loud — as if teaching someone else. It boosts memory by a lot!",
+        "Struggling doesn't mean failing. It means you're learning! What specific topic do you find hardest? Let's figure it out together.",
+        "Create a study space free from distractions, put your phone away, and set a small goal for each session. Small wins add up to big success!",
+        "Remember why you started. Every bit of effort you put in today builds the future you want. You can do this!"
+      ]
+    },
+    {
+      "tag": "study_ar",
+      "patterns": [
+        "أنا كاره المذاكرة", "مش قادر أذاكر", "مش فاهم حاجة",
+        "الرياضيات صعبة", "الامتحانات بتخوفني",
+        "رسبت في الامتحان", "درجاتي وحشة",
+        "مش قادر أركز", "عندي امتحان بكرا",
+        "مش عارف أراجع", "الواجبات كتيرة",
+        "محتاج مساعدة في المذاكرة", "إزاي أذاكر كويس",
+        "بنسى اللي بذاكره"
+      ],
+      "responses": [
+        "المذاكرة تبدو مرهقة أحياناً. لكن إليك سراً: جلسات الدراسة القصيرة أفضل من الطويلة! جرب 25 دقيقة من التركيز، ثم استراحة 5 دقائق!",
+        "أنت لست وحدك في صعوبة المدرسة. حقيقة أنك تحاول تجعلك رائعاً بالفعل! أي مادة تسبب لك متاعب؟",
+        "النضال لا يعني الفشل. يعني أنك تتعلم! ما الموضوع المحدد الذي تجده الأصعب؟ دعنا نعرفه معاً."
+      ]
+    },
+    {
+      "tag": "bullying_en",
+      "patterns": [
+        "I'm being bullied", "Someone is bullying me", "Kids make fun of me",
+        "People laugh at me", "Someone is mean to me", "I'm getting picked on",
+        "I'm being teased", "People call me names", "Someone hit me",
+        "A classmate hurt me", "I'm scared to go to school",
+        "I don't want to go to school because of someone",
+        "Someone is threatening me", "I feel unsafe at school",
+        "My classmates exclude me", "Nobody lets me sit with them",
+        "I'm left out", "People are mean online", "Online bullying",
+        "Cyberbullying", "Someone is sending me mean messages",
+        "Someone posted something mean about me",
+        "I'm being harassed", "I feel unsafe"
+      ],
+      "responses": [
+        "I'm so sorry this is happening to you. What you're experiencing is NOT okay, and it is NOT your fault. You deserve to be safe and respected.",
+        "Thank you for telling me. That took a lot of courage. Bullying is never acceptable, and you deserve to be treated with kindness. Is there a trusted adult you can talk to?",
+        "What you're going through sounds really painful. Nobody should have to experience that. You are valuable and worthy of respect. Please tell a trusted adult about this.",
+        "You are NOT the problem. The person bullying you has their own issues they're taking out on you. This is 100% about them, not about who you are.",
+        "Your feelings are completely valid. Being bullied hurts deeply. I want to help — have you been able to talk to a parent or teacher about what's happening?",
+        "That sounds really scary, and I'm glad you reached out. No one deserves to be treated this way. Let's think about who can help you — a parent, a teacher, a school counselor?",
+        "Online or offline, bullying is wrong. Please screenshot any mean messages as evidence. Talk to a trusted adult — you don't have to face this alone."
+      ]
+    },
+    {
+      "tag": "bullying_ar",
+      "patterns": [
+        "أنا بتعرض للتنمر", "في حد بيضايقني",
+        "زملائي بيضحكوا عليا", "في حد بيضربني",
+        "بخاف أروح المدرسة", "بيستبعدوني",
+        "محدش بيكلمني", "بيقولوا عليا كلام وحش",
+        "في حد بيهددني", "تنمر إلكتروني",
+        "حد بعتلي رسايل وحشة", "مش حاسس بأمان"
+      ],
+      "responses": [
+        "أنا آسف جداً لحدوث هذا لك. ما تمر به ليس مقبولاً أبداً، وهو ليس خطأك. تستحق أن تكون آمناً ومحترماً.",
+        "شكراً لإخبارك لي. هذا يتطلب شجاعة كبيرة. التنمر غير مقبول أبداً، وتستحق أن تُعامَل باللطف. هل هناك بالغ موثوق يمكنك التحدث إليه؟",
+        "ما تمر به يبدو مؤلماً جداً. لا أحد يجب أن يمر بهذا. أنت ذو قيمة وتستحق الاحترام."
+      ]
+    },
+    {
+      "tag": "sleep_en",
+      "patterns": [
+        "I can't sleep", "I have trouble sleeping", "I have insomnia",
+        "I'm having nightmares", "I had a bad dream", "Bad dreams keep me up",
+        "I wake up at night", "I keep waking up", "I sleep too much",
+        "I'm always tired", "I don't feel rested", "Sleep problems",
+        "I stay up too late", "I can't fall asleep", "I lie awake",
+        "My mind won't stop at night", "I think too much before sleep",
+        "I'm scared of the dark", "I don't want to sleep alone",
+        "How can I sleep better", "Tips for better sleep",
+        "I feel tired all the time", "I'm exhausted but can't sleep"
+      ],
+      "responses": [
+        "Sleep is so important for your wellbeing. Try keeping a consistent sleep schedule — go to bed and wake up at the same time every day, even on weekends. It really helps!",
+        "I hear you. Not being able to sleep can make everything feel worse. Try putting your phone away 1 hour before bed — the blue light keeps your brain awake.",
+        "Nightmares can be really scary. Remember, dreams can't hurt you — they're just thoughts your brain processes at night. If they keep happening, it might help to talk to someone you trust.",
+        "Here's a simple tip: the 4-7-8 breathing method. Breathe in for 4 counts, hold for 7, breathe out for 8. Repeat 3 times. It calms your nervous system!",
+        "Make your bedroom a sleep haven. Cool temperature, dark curtains, no screens. Maybe some soft music or white noise? Your environment matters a lot!",
+        "If your mind races at night, try writing your thoughts in a journal before bed. Getting them out of your head and onto paper can bring real relief.",
+        "Feeling tired all the time is your body's way of asking for help. Are you getting around 8-10 hours of sleep? Growing kids need a lot of rest!"
+      ]
+    },
+    {
+      "tag": "sleep_ar",
+      "patterns": [
+        "مش قادر أنام", "بيجيلي كوابيس", "نمت بدري أوي",
+        "مش قادر أصحى", "دايماً تعبان حتى بعد النوم",
+        "بفضل صاحي طول الليل", "بفكر كتير قبل النوم",
+        "بخاف من الضلمة", "مش عارف أنام لوحدي",
+        "إيه أحسن طريقة للنوم", "نومي مش كافي"
+      ],
+      "responses": [
+        "النوم مهم جداً لصحتك. حاول الحفاظ على جدول نوم منتظم — اذهب للنوم واستيقظ في نفس الوقت كل يوم.",
+        "أسمعك. عدم القدرة على النوم يجعل كل شيء أسوأ. جرب وضع هاتفك جانباً قبل ساعة من النوم.",
+        "إليك نصيحة بسيطة: طريقة التنفس 4-7-8. تنفس لمدة 4 عدات، احبس لمدة 7، أخرج لمدة 8. كررها 3 مرات."
+      ]
+    },
+    {
+      "tag": "sports_en",
+      "patterns": [
+        "I love sports", "I play sports", "I want to get fit",
+        "How can I get stronger", "Exercise tips", "Workout advice",
+        "I want to start exercising", "Benefits of exercise",
+        "I play football", "I play basketball", "I play soccer",
+        "I want to lose weight", "I want to be healthier",
+        "How often should I exercise", "Best exercises for kids",
+        "Sports for beginners", "I'm not good at sports",
+        "How can I improve at sports", "My team lost",
+        "I lost a game", "I made the team", "I got picked last",
+        "Sports make me feel good", "Physical activity",
+        "Can you suggest sports for me", "What sport should I try"
+      ],
+      "responses": [
+        "Sports are amazing for your body AND mind! Even 30 minutes of movement a day can boost your mood, energy, and focus. What sport do you enjoy most?",
+        "Getting fit is such a great goal! Start small — even a daily 20-minute walk is a fantastic beginning. Consistency matters more than intensity!",
+        "Not everyone is born a natural athlete, and that's totally okay! Every professional started as a beginner. What matters is enjoying the game and improving step by step.",
+        "Losing a game can sting, but remember: every loss is a lesson. The best athletes in the world lose sometimes — it's how they bounce back that defines them.",
+        "Try mixing fun into your fitness! Dance, bike riding, swimming, martial arts — there are so many options. Exercise doesn't have to feel like a chore!",
+        "For young athletes, sleep and nutrition are just as important as practice. Fuel your body with good food and get enough rest — that's when real growth happens!",
+        "Team sports teach you so much beyond fitness — teamwork, communication, resilience! It's about growing as a person, not just a player."
+      ]
+    },
+    {
+      "tag": "sports_ar",
+      "patterns": [
+        "بحب الرياضة", "بلعب كورة", "عايز أكون لياقتي أحسن",
+        "نصايح للتمرين", "إزاي أقوى جسمي",
+        "الرياضة بتريحني", "خسرنا المباراة",
+        "أنا مش كويس في الرياضة", "إيه أحسن رياضة للأطفال",
+        "عايز أبدأ أتمرن", "فوايد الرياضة"
+      ],
+      "responses": [
+        "الرياضة رائعة لجسمك وعقلك معاً! حتى 30 دقيقة من الحركة يومياً يمكن أن تعزز مزاجك وطاقتك وتركيزك.",
+        "الحصول على اللياقة هدف رائع جداً! ابدأ بخطوات صغيرة — حتى المشي اليومي لمدة 20 دقيقة يعد بداية رائعة!",
+        "ليس كل شخص بطلاً بالفطرة، وهذا جيد تماماً! كل محترف بدأ مبتدئاً. المهم هو الاستمتاع والتحسن خطوة بخطوة."
+      ]
+    },
+    {
+      "tag": "food_en",
+      "patterns": [
+        "I'm hungry", "I want food", "What should I eat",
+        "Food recommendations", "Healthy eating tips", "I love food",
+        "My favorite food", "I hate vegetables", "How to eat healthy",
+        "I skip meals", "I don't eat breakfast", "Junk food",
+        "I eat too much", "I eat too little", "I have no appetite",
+        "Food makes me happy", "I want something sweet",
+        "Snack ideas", "Healthy snacks for kids", "Best brain food",
+        "Foods that boost energy", "What should kids eat",
+        "I'm trying to eat healthier", "Best foods for studying"
+      ],
+      "responses": [
+        "Food is fuel for your amazing brain and body! Try to include colorful foods in your diet — the more colors, the more nutrients! What's your favorite healthy food?",
+        "Don't skip breakfast! It's called the most important meal of the day for a reason — it kick-starts your brain and gives you energy to tackle the morning.",
+        "If you hate vegetables, try making them fun! Dip carrots in hummus, blend spinach into a smoothie, or make veggie faces on your plate. Nutrition can be playful!",
+        "Great brain foods for studying: blueberries, nuts, eggs, whole grain bread, and water! What you eat directly affects how well you can focus and remember.",
+        "Snack smart! Instead of chips, try apple slices with peanut butter, yogurt with berries, or a handful of mixed nuts. Your body will thank you!",
+        "Drinking enough water is just as important as food! Even mild dehydration makes you tired, grumpy, and unfocused. Aim for 6-8 glasses a day!",
+        "Balance is key! You can enjoy treats sometimes — food should bring joy, not guilt. Focus on eating mostly nutritious foods and listening to your body's signals."
+      ]
+    },
+    {
+      "tag": "food_ar",
+      "patterns": [
+        "أنا جعان", "عايز آكل حاجة", "إيه الأكل الصحي",
+        "بكره الخضروات", "بتخطى الأكل", "مش بياكل فطار",
+        "أكل صحي للأطفال", "أكل يساعد على التركيز",
+        "نصايح للأكل الصحي", "عايز حاجة حلوة",
+        "سناكس صحية", "الأكل بيفرحني"
+      ],
+      "responses": [
+        "الطعام وقود لعقلك وجسمك المذهلَين! حاول تضمين الأطعمة الملونة في نظامك الغذائي — كلما زادت الألوان، زادت العناصر الغذائية!",
+        "لا تتخطى الإفطار! يُسمى أهم وجبة في اليوم لسبب وجيه — يحفز عقلك ويمنحك طاقة للتعامل مع الصباح.",
+        "أطعمة رائعة للدماغ للمذاكرة: التوت الأزرق، المكسرات، البيض، خبز الحبوب الكاملة، والماء!"
+      ]
+    },
+    {
+      "tag": "motivation_en",
+      "patterns": [
+        "I need motivation", "I feel unmotivated", "I give up",
+        "I can't do this", "I'm not good enough", "I'm a failure",
+        "Nothing is working", "I keep failing", "Why should I try",
+        "What's the point", "I'll never succeed", "I'm not smart enough",
+        "I'm not talented enough", "Everyone is better than me",
+        "I'm the worst", "I'll never be good at anything",
+        "I want to quit", "I don't see the point",
+        "Help me stay motivated", "How do I stay motivated",
+        "I need encouragement", "Tell me something positive",
+        "Give me a pep talk", "Inspire me"
+      ],
+      "responses": [
+        "Hey, I believe in you — even when you don't believe in yourself. Failure isn't the opposite of success; it's a stepping stone TO success. Every great person failed many times before they made it.",
+        "You are NOT a failure. You are a person who is trying, and trying is everything. The only real failure is giving up entirely — and you haven't done that!",
+        "Thomas Edison failed thousands of times before inventing the lightbulb. He said he hadn't failed — he just found many ways that won't work. Your setbacks are part of your story, not the end of it.",
+        "Progress isn't always visible. Like a seed underground — nothing seems to be happening, but roots are growing. Keep going. Your breakthrough is closer than you think.",
+        "You don't have to be perfect. You just have to be YOU — and that is more than enough. What small step can you take today?",
+        "Every expert was once a beginner. Every master was once a disaster! The gap between where you are and where you want to be is filled with practice and persistence.",
+        "I'm proud of you for not giving up. It takes real strength to keep going when things are hard. What's one thing — just one — that you've done well lately?"
+      ]
+    },
+    {
+      "tag": "motivation_ar",
+      "patterns": [
+        "محتاج تشجيع", "حاسس إني مش كافي",
+        "مش قادر أكمل", "كل حاجة بتفشل",
+        "أنا فاشل", "مش ذكي بما يكفي",
+        "الكل أحسن مني", "مش مؤمن بنفسي",
+        "عايز أسيب كل حاجة", "إيه الفايدة",
+        "ماعنديش موهبة", "مش هقدر"
+      ],
+      "responses": [
+        "مرحباً، أنا أؤمن بك — حتى عندما لا تؤمن بنفسك. الفشل ليس عكس النجاح؛ إنه حجر انطلاق نحو النجاح.",
+        "أنت لست فاشلاً. أنت شخص يحاول، والمحاولة هي كل شيء. الفشل الحقيقي الوحيد هو الاستسلام كلياً — وأنت لم تفعل ذلك!",
+        "التقدم ليس دائماً مرئياً. مثل البذرة تحت الأرض — لا يبدو أن شيئاً يحدث، لكن الجذور تنمو. استمر. اختراقك أقرب مما تعتقد."
+      ]
+    },
+    {
+      "tag": "anxiety_en",
+      "patterns": [
+        "I feel anxious", "I have anxiety", "I'm nervous",
+        "I'm scared", "I'm worried", "I feel worried all the time",
+        "I have a lot of worries", "I panic", "I had a panic attack",
+        "My heart is racing", "I can't breathe properly",
+        "I feel like something bad will happen", "I feel dread",
+        "I'm always nervous", "Social anxiety", "I'm scared of people",
+        "I'm scared to speak in class", "I freeze up",
+        "I worry about the future", "I overthink everything",
+        "My mind won't stop", "Racing thoughts",
+        "I can't stop thinking about bad things", "I fear the worst",
+        "What if something goes wrong", "I'm a worrier"
+      ],
+      "responses": [
+        "Anxiety can feel so overwhelming. But right now, in this moment, you are safe. Let's try a quick grounding exercise: name 5 things you can see around you right now.",
+        "I hear you. Anxiety lies — it makes threats seem bigger than they are. Your worries are valid, but they don't predict the future. Take a slow, deep breath with me.",
+        "When anxiety hits, try the 5-4-3-2-1 method: 5 things you see, 4 you can touch, 3 you hear, 2 you smell, 1 you taste. It brings you back to the present moment.",
+        "It's okay to feel nervous. Even the bravest people feel scared sometimes. Courage isn't the absence of fear — it's doing things despite the fear.",
+        "Overthinking is exhausting. When your mind spirals, try writing your worries down. Then ask: Is this actually likely to happen? What's the worst realistic outcome? Usually it's manageable.",
+        "Your anxiety doesn't define you. Many amazing people experience anxiety — it means you care and you're sensitive, which are actually strengths. Let's talk about what's worrying you.",
+        "Social anxiety is more common than you think. Remember: most people are too focused on themselves to judge you harshly. What situations make you most anxious?"
+      ]
+    },
+    {
+      "tag": "anxiety_ar",
+      "patterns": [
+        "أنا قلقان", "عندي قلق", "خايف من حاجة",
+        "بقلق طول الوقت", "بخاف أتكلم قدام الناس",
+        "قلبي بيدق بسرعة", "مش قادر أتنفس صح",
+        "بفكر في أسوأ حاجة ممكنة", "حاسس بخوف مش عارف منين",
+        "بتجمد لما بكلم ناس", "بفكر أوي في المستقبل",
+        "أفكاري مش بتوقف", "خايف من المستقبل"
+      ],
+      "responses": [
+        "القلق يمكن أن يكون مرهقاً للغاية. لكن الآن، في هذه اللحظة، أنت بأمان. دعنا نجرب تمرين التأريض السريع: سمِّ 5 أشياء يمكنك رؤيتها حولك الآن.",
+        "أسمعك. القلق يكذب — يجعل التهديدات تبدو أكبر مما هي عليه. مخاوفك صحيحة، لكنها لا تتنبأ بالمستقبل.",
+        "عندما يضرب القلق، جرب طريقة 5-4-3-2-1: 5 أشياء تراها، 4 يمكنك لمسها، 3 تسمعها، 2 تشمها، 1 تتذوقه."
+      ]
+    },
+    {
+      "tag": "anger_en",
+      "patterns": [
+        "I'm angry", "I'm so angry", "I'm furious", "I'm mad",
+        "I'm really mad", "I want to scream", "I want to break things",
+        "I got into a fight", "I yelled at someone",
+        "Someone made me angry", "I'm frustrated",
+        "I feel like exploding", "This makes me so mad",
+        "I hate everything", "I hate my life", "I hate my parents",
+        "I hate my teacher", "I hate my brother", "I hate my sister",
+        "Why does everyone annoy me", "Everyone is so annoying",
+        "I snapped at someone", "I lost my temper",
+        "How do I control my anger", "I have anger issues"
+      ],
+      "responses": [
+        "I can feel the intensity of what you're going through. Anger is a completely normal emotion — it tells us something feels unfair or wrong. Take a few slow breaths before we talk more.",
+        "Anger is okay. What you do WITH anger is what matters. Right now, try this: clench your fists as tight as you can for 10 seconds, then slowly release. Feel that tension leave your body.",
+        "When you feel like exploding, step away from the situation if you can. Even a 5-minute walk can lower your anger significantly. Your brain needs space to calm down.",
+        "It sounds like something really unfair happened. I want to understand. Once you've taken a breath, tell me what made you so angry — I'm listening without judgment.",
+        "Anger often comes from hurt or feeling unheard. Underneath the fire, is there sadness, fear, or frustration? What's really going on?",
+        "Managing anger is a skill, and skills can be learned! Some things that help: exercise, journaling, counting backwards from 100, or squeezing a stress ball.",
+        "It takes real self-awareness to recognize you have anger issues and want to change. That's actually a huge strength. What situations tend to trigger you most?"
+      ]
+    },
+    {
+      "tag": "anger_ar",
+      "patterns": [
+        "أنا زعلان جداً", "أنا غاضب", "عايز أصرخ",
+        "عملت شجار", "حد غضبني جداً",
+        "حاسس إني هنفجر", "بكره كل حاجة",
+        "بكره حياتي", "إزاي أتحكم في غضبي",
+        "فقدت أعصابي", "كل الناس بتعصبني",
+        "زعقت على حد", "عندي مشكلة في الغضب"
+      ],
+      "responses": [
+        "أستطيع الشعور بشدة ما تمر به. الغضب مشاعر طبيعية تماماً — تخبرنا أن شيئاً ما يبدو غير عادل أو خاطئ. خذ بعض الأنفاس البطيئة قبل أن نتحدث أكثر.",
+        "الغضب مقبول. ما تفعله بالغضب هو ما يهم. الآن، جرب هذا: اشبك قبضتيك بإحكام لمدة 10 ثوانٍ، ثم حررهما ببطء.",
+        "يبدو أن شيئاً غير عادل جداً قد حدث. أريد أن أفهم. بمجرد أخذ نفس، أخبرني بما أغضبك للغاية — أنا أستمع بدون حكم."
+      ]
+    },
+    {
+      "tag": "emotional_support_en",
+      "patterns": [
+        "I need someone to talk to", "I need to talk", "I need help",
+        "I feel lost", "I feel confused", "I don't know what to do",
+        "I feel like no one cares", "Nobody listens to me",
+        "I just need someone to listen", "Can you just listen",
+        "I need a friend", "I feel so alone", "I'm going through something hard",
+        "Something is wrong but I can't explain", "I can't explain how I feel",
+        "I feel weird", "Something feels off", "I feel disconnected",
+        "I don't feel like myself", "I'm having a hard time",
+        "Life is hard right now", "Things have been rough",
+        "I need emotional support", "Can you support me"
+      ],
+      "responses": [
+        "I'm here. You have my full attention. You don't need to explain everything perfectly — just say what's on your heart, and I'll listen.",
+        "You reached out, and that matters so much. Sometimes just having someone listen is exactly what we need. I'm here — take your time.",
+        "I'm so glad you came here. Feeling lost or confused can be really frightening. You don't have to figure everything out right now. Just breathe, and let's talk.",
+        "You are heard. I care about what you're going through. Whatever it is — big or small — it matters because YOU matter.",
+        "It's okay not to have the words for how you feel. Sometimes our emotions are bigger than our vocabulary. I'm here, and there's no rush. What's on your mind?",
+        "Hard times are real, and you're real, and your feelings are real. You don't have to pretend things are okay here. This is a safe space.",
+        "I'm not going anywhere. Talk to me. What's the heaviest thing you're carrying right now?"
+      ]
+    },
+    {
+      "tag": "emotional_support_ar",
+      "patterns": [
+        "محتاج حد يسمعني", "محتاج أتكلم",
+        "مش عارف إيه المشكلة", "حاسس إني تايه",
+        "محدش بيسمعني", "محتاج صديق",
+        "حاسس إن في حاجة غلط بس مش عارف إيه",
+        "الحياة صعبة دلوقتي", "محتاج دعم",
+        "حاسس إني مش أنا", "الأمور مش تمام"
+      ],
+      "responses": [
+        "أنا هنا. لديك كامل انتباهي. لا تحتاج إلى شرح كل شيء بشكل مثالي — فقط قل ما في قلبك، وسأستمع.",
+        "تواصلت معي، وهذا مهم جداً. في بعض الأحيان مجرد وجود شخص يستمع هو بالضبط ما نحتاجه. أنا هنا — خذ وقتك.",
+        "أنت مسموع. أنا أهتم بما تمر به. مهما كان — كبيراً أو صغيراً — يهم لأنك أنت تهم."
+      ]
+    },
+    {
+      "tag": "parent_questions_en",
+      "patterns": [
+        "My parents don't understand me", "My parents are strict",
+        "I fight with my parents", "My parents yell at me",
+        "My mom is always angry", "My dad doesn't listen",
+        "My parents are divorced", "My parents are separating",
+        "My family is going through problems", "Home is stressful",
+        "My parents put too much pressure on me", "My parents compare me to others",
+        "My parents expect too much", "How do I talk to my parents",
+        "How do I tell my parents something important",
+        "I'm scared of my parents' reaction", "My parents don't let me",
+        "I want more freedom", "My parents are overprotective",
+        "Parent advice", "Family problems", "My siblings are mean to me",
+        "I feel invisible at home", "My family doesn't support me"
+      ],
+      "responses": [
+        "Family relationships can be really complicated. It's normal to sometimes feel misunderstood by parents — they grew up in a different time and may show love differently. What's going on at home?",
+        "It sounds really tough to feel unheard at home. When you want to talk to your parents, try choosing a calm moment — not during an argument. Start with 'I feel...' instead of 'You always...'",
+        "Parental pressure often comes from love and worry. Even when it doesn't feel like it. That doesn't make it less hard — but understanding their perspective might help open up conversation.",
+        "If your parents are going through a separation, I want you to know: it is NOT your fault. Kids sometimes feel responsible, but adult problems are adult problems. You deserve stability and support.",
+        "Feeling invisible at home is genuinely painful. You deserve to feel seen and valued by your family. Have you been able to express to them how you feel?",
+        "When you need to tell your parents something difficult, write it down first. Organize your thoughts, choose the right time when everyone is calm, and use 'I feel' language. You've got this!",
+        "Every family has friction sometimes. What matters is that there's love underneath it. Is there one parent or family member you feel closest to and could reach out to?"
+      ]
+    },
+    {
+      "tag": "parent_questions_ar",
+      "patterns": [
+        "أهلي مش بيفهموني", "أهلي صارمين أوي",
+        "بشتغل مع أهلي", "أهلي بيضغطوا عليا",
+        "بابا مش بيسمعني", "ماما دايماً زعلانة",
+        "أهلي بيقارنوني بغيري", "بيت مرهق",
+        "إزاي أكلم أهلي", "خايف من ردة فعل أهلي",
+        "أهلي متخانقين", "أهلي بيتطلقوا",
+        "إحساسي إني مش موجود في البيت",
+        "أهلي مش بيدعموني"
+      ],
+      "responses": [
+        "العلاقات الأسرية يمكن أن تكون معقدة جداً. من الطبيعي أن تشعر أحياناً بعدم الفهم من قِبل الوالدين. ماذا يحدث في المنزل؟",
+        "يبدو صعباً حقاً أن تشعر بعدم الاستماع في المنزل. عندما تريد التحدث مع والديك، حاول اختيار لحظة هائة. ابدأ بـ 'أشعر...' بدلاً من 'أنتم دائماً...'",
+        "الضغط الوالدي غالباً ما يأتي من الحب والقلق. حتى عندما لا يبدو ذلك. هذا لا يجعله أقل صعوبة — لكن فهم منظورهم قد يساعد في فتح محادثة."
+      ]
+    },
+    {
+      "tag": "fallback_en",
+      "patterns": [
+        "I don't know", "I'm not sure", "Random", "Testing",
+        "What can you do", "I'm bored", "Tell me something",
+        "Just chatting", "I don't have a question",
+        "Say something", "Entertain me", "What do you know",
+        "Do you have feelings", "Are you real", "Are you a robot",
+        "Who made you", "What are you", "How do you work",
+        "Tell me a joke", "Tell me a fun fact", "Make me laugh",
+        "I don't understand", "Repeat that", "Say something nice"
+      ],
+      "responses": [
+        "I'm not quite sure I understood that! But I'm here and happy to chat. You can talk to me about how you're feeling, school, sports, sleep, family, or anything on your mind!",
+        "Hmm, I'm not sure what you meant, but that's okay! I'm Growia AI, and I'm here to listen, support, and chat. What's going on with you today?",
+        "I might have missed that one! Feel free to rephrase, or just tell me how you're doing — I'm all ears!",
+        "Fun fact: Octopuses have three hearts and blue blood! Pretty cool, right? Now, what's on YOUR mind today?",
+        "Here's something nice for you: You are brave for being here, kind for caring, and strong for trying. Now, what would you like to talk about?",
+        "I'm an AI, but I'm designed to listen and genuinely care about your wellbeing. Think of me as a supportive friend available 24/7. What can I help you with?",
+        "Let's try this again! Tell me how you're feeling, or ask me something — I'm ready. Topics I love: emotions, school tips, sports, healthy habits, and just life stuff!"
+      ]
+    },
+    {
+      "tag": "fallback_ar",
+      "patterns": [
+        "مش عارف", "عايز أتكلم بس", "مملول",
+        "قولي حاجة", "إيه اللي بتعرفه",
+        "اعمل حاجة", "قولي نكتة", "قولي معلومة",
+        "أنت روبوت", "أنت حقيقي", "مين عملك",
+        "قولي حاجة حلوة", "مش فاهم"
+      ],
+      "responses": [
+        "لست متأكداً تماماً أنني فهمت ذلك! لكنني هنا وسعيد بالدردشة. يمكنك التحدث معي عن مشاعرك، المدرسة، الرياضة، النوم، الأسرة، أو أي شيء يدور في ذهنك!",
+        "ربما فاتني ذلك! لا تتردد في إعادة الصياغة، أو فقط أخبرني كيف حالك — أنا كلي آذان!",
+        "أنا ذكاء اصطناعي، لكنني مصمم للاستماع والاهتمام الحقيقي بصحتك. فكر فيّ كصديق داعم متاح على مدار الساعة."
+      ]
+    }
+  ]
+}

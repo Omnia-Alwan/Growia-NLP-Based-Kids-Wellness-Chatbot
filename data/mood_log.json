@@ -1,0 +1,249 @@
+{
+  "2026-05-10": [
+    {
+      "time": "2026-05-10T17:51:39.591809",
+      "intent": "fallback",
+      "emotion": "غير محدد",
+      "emoji": "🤔",
+      "valence": 0
+    },
+    {
+      "time": "2026-05-10T17:52:27.482372",
+      "intent": "fallback",
+      "emotion": "غير محدد",
+      "emoji": "🤔",
+      "valence": 0
+    },
+    {
+      "time": "2026-05-10T17:52:52.959720",
+      "intent": "fallback",
+      "emotion": "غير محدد",
+      "emoji": "🤔",
+      "valence": 0
+    },
+    {
+      "time": "2026-05-10T17:53:03.139679",
+      "intent": "fallback",
+      "emotion": "غير محدد",
+      "emoji": "🤔",
+      "valence": 0
+    },
+    {
+      "time": "2026-05-10T17:53:03.425419",
+      "intent": "fallback",
+      "emotion": "غير محدد",
+      "emoji": "🤔",
+      "valence": 0
+    },
+    {
+      "time": "2026-05-10T17:53:36.901218",
+      "intent": "fallback",
+      "emotion": "غير محدد",
+      "emoji": "🤔",
+      "valence": 0
+    },
+    {
+      "time": "2026-05-10T17:54:01.963185",
+      "intent": "fallback",
+      "emotion": "غير محدد",
+      "emoji": "🤔",
+      "valence": 0
+    },
+    {
+      "time": "2026-05-10T17:54:08.005022",
+      "intent": "greeting",
+      "emotion": "ترحيب",
+      "emoji": "👋",
+      "valence": 1
+    },
+    {
+      "time": "2026-05-10T17:55:35.457075",
+      "intent": "fallback",
+      "emotion": "غير محدد",
+      "emoji": "🤔",
+      "valence": 0
+    },
+    {
+      "time": "2026-05-10T17:55:53.106293",
+      "intent": "fallback",
+      "emotion": "غير محدد",
+      "emoji": "🤔",
+      "valence": 0
+    },
+    {
+      "time": "2026-05-10T18:31:46.562313",
+      "intent": "greeting_en",
+      "emotion": "غير محدد",
+      "emoji": "🤔",
+      "valence": 0
+    },
+    {
+      "time": "2026-05-10T18:32:10.321925",
+      "intent": "greeting_ar",
+      "emotion": "غير محدد",
+      "emoji": "🤔",
+      "valence": 0
+    },
+    {
+      "time": "2026-05-10T18:32:10.519387",
+      "intent": "greeting_ar",
+      "emotion": "غير محدد",
+      "emoji": "🤔",
+      "valence": 0
+    },
+    {
+      "time": "2026-05-10T18:32:11.612605",
+      "intent": "greeting_ar",
+      "emotion": "غير محدد",
+      "emoji": "🤔",
+      "valence": 0
+    },
+    {
+      "time": "2026-05-10T18:44:29.637593",
+      "intent": "greeting_ar",
+      "emotion": "غير محدد",
+      "emoji": "🤔",
+      "valence": 0
+    },
+    {
+      "time": "2026-05-10T18:44:40.647738",
+      "intent": "fallback",
+      "emotion": "غير محدد",
+      "emoji": "🤔",
+      "valence": 0
+    },
+    {
+      "time": "2026-05-10T18:44:52.918253",
+      "intent": "fallback",
+      "emotion": "غير محدد",
+      "emoji": "🤔",
+      "valence": 0
+    },
+    {
+      "time": "2026-05-10T18:45:23.051969",
+      "intent": "fallback_ar",
+      "emotion": "غير محدد",
+      "emoji": "🤔",
+      "valence": 0
+    },
+    {
+      "time": "2026-05-10T18:56:12.177273",
+      "intent": "fallback",
+      "emotion": "غير محدد",
+      "emoji": "🤔",
+      "valence": 0
+    },
+    {
+      "time": "2026-05-10T18:56:17.180854",
+      "intent": "fallback",
+      "emotion": "غير محدد",
+      "emoji": "🤔",
+      "valence": 0
+    },
+    {
+      "time": "2026-05-10T18:58:31.788945",
+      "intent": "fallback",
+      "emotion": "غير محدد",
+      "emoji": "🤔",
+      "valence": 0
+    },
+    {
+      "time": "2026-05-10T18:58:38.738043",
+      "intent": "fallback",
+      "emotion": "غير محدد",
+      "emoji": "🤔",
+      "valence": 0
+    },
+    {
+      "time": "2026-05-10T18:58:43.332677",
+      "intent": "greeting_ar",
+      "emotion": "غير محدد",
+      "emoji": "🤔",
+      "valence": 0
+    },
+    {
+      "time": "2026-05-10T18:58:57.266775",
+      "intent": "fallback",
+      "emotion": "غير محدد",
+      "emoji": "🤔",
+      "valence": 0
+    },
+    {
+      "time": "2026-05-10T19:01:46.566480",
+      "intent": "happiness_ar",
+      "emotion": "غير محدد",
+      "emoji": "🤔",
+      "valence": 0
+    },
+    {
+      "time": "2026-05-10T19:02:08.200712",
+      "intent": "fallback",
+      "emotion": "غير محدد",
+      "emoji": "🤔",
+      "valence": 0
+    },
+    {
+      "time": "2026-05-10T19:02:12.505743",
+      "intent": "greeting_ar",
+      "emotion": "غير محدد",
+      "emoji": "🤔",
+      "valence": 0
+    },
+    {
+      "time": "2026-05-10T19:02:16.768673",
+      "intent": "greeting_ar",
+      "emotion": "غير محدد",
+      "emoji": "🤔",
+      "valence": 0
+    },
+    {
+      "time": "2026-05-10T19:02:21.357895",
+      "intent": "fallback",
+      "emotion": "غير محدد",
+      "emoji": "🤔",
+      "valence": 0
+    },
+    {
+      "time": "2026-05-10T19:02:25.427859",
+      "intent": "sadness_ar",
+      "emotion": "غير محدد",
+      "emoji": "🤔",
+      "valence": 0
+    },
+    {
+      "time": "2026-05-10T19:06:55.852745",
+      "intent": "greeting_ar",
+      "emotion": "غير محدد",
+      "emoji": "🤔",
+      "valence": 0
+    },
+    {
+      "time": "2026-05-10T19:06:59.631122",
+      "intent": "fallback",
+      "emotion": "غير محدد",
+      "emoji": "🤔",
+      "valence": 0
+    },
+    {
+      "time": "2026-05-10T19:07:29.499146",
+      "intent": "fallback",
+      "emotion": "غير محدد",
+      "emoji": "🤔",
+      "valence": 0
+    },
+    {
+      "time": "2026-05-10T19:12:48.831528",
+      "intent": "fallback",
+      "emotion": "غير محدد",
+      "emoji": "🤔",
+      "valence": 0
+    },
+    {
+      "time": "2026-05-10T19:12:59.538035",
+      "intent": "fallback",
+      "emotion": "غير محدد",
+      "emoji": "🤔",
+      "valence": 0
+    }
+  ]
+}
